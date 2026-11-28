@@ -3,7 +3,7 @@
 # ─────────────────────────────────────────────────────────────────────────────
 
 # ── Etapa 1: Compilación ──────────────────────────────────────────────────────
-FROM maven:3.9.6-eclipse-temurin-17-alpine AS build
+FROM maven:3.9-eclipse-temurin-26-alpine AS build
 
 # Librerías compartidas (backend/commons): hotel por petición y eventos SNS/SQS
 COPY backend/commons /commons
@@ -19,7 +19,7 @@ COPY backend/habitaciones/src ./src
 RUN mvn package -DskipTests -q
 
 # ── Etapa 2: Imagen de ejecución ──────────────────────────────────────────────
-FROM eclipse-temurin:17-jre-alpine AS runtime
+FROM eclipse-temurin:25-jre-alpine AS runtime
 
 RUN addgroup -S staysync && adduser -S staysync -G staysync
 
