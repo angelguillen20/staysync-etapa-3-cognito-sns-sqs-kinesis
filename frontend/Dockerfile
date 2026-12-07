@@ -3,7 +3,7 @@
 # ─────────────────────────────────────────────────────────────────────────────
 
 # ── Etapa 1: Build con Node ───────────────────────────────────────────────────
-FROM node:20-alpine AS build
+FROM node:25-alpine AS build
 
 WORKDIR /app
 
@@ -17,7 +17,7 @@ ENV VITE_DEMO_CREDENCIALES=$VITE_DEMO_CREDENCIALES
 RUN npm run build
 
 # ── Etapa 2: Servidor Nginx (solo archivos estáticos) ─────────────────────────
-FROM nginx:1.27-alpine AS runtime
+FROM nginx:1.31-alpine AS runtime
 
 # Configuración SPA con fallback a index.html para React Router
 COPY nginx.conf /etc/nginx/conf.d/default.conf
